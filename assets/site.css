@@ -139,6 +139,7 @@
     -webkit-background-clip:text;background-clip:text;
     -webkit-text-fill-color:transparent;color:transparent;
     transition:opacity .45s var(--ease),transform .45s var(--ease);
+    animation:sheen 6s linear infinite;
   }
   .cycle.swap{opacity:0;transform:translateY(-14px)}
   @keyframes sheen{to{background-position:200% center}}
