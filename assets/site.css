@@ -84,6 +84,7 @@
     border:1px solid var(--line);
     color:var(--gold);font-weight:700;font-size:15px;letter-spacing:.02em;
   }
+  .brand .mark-img{width:34px;height:auto;display:block}
   .brand .name{font-size:16px}
   .brand .name span{color:var(--gold)}
   .nav-cta{
