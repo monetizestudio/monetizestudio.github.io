@@ -7,7 +7,7 @@
 <meta name="description" content="Monetize Studio is a digital marketing agency in Karachi. Meta ads, social media management, reels and content production, and websites for fashion, architecture, F&amp;B and international brands. 20+ brands scaled." />
 <link rel="canonical" href="https://monetizestudio.github.io/" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
-<meta name="theme-color" content="#0A0A0A" />
+<meta name="theme-color" content="#000000" />
 <meta name="author" content="Monetize Studio" />
 <meta name="geo.region" content="PK-SD" />
 <meta name="geo.placename" content="Karachi" />
@@ -100,9 +100,9 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600&family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet" />
 
-<link rel="stylesheet" href="/assets/site.css" />
+<link rel="stylesheet" href="assets/site.css" />
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -137,7 +137,7 @@
    "name": "How much do your services cost?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Pricing depends on what your brand needs. Look at the packages above, then message us on WhatsApp and we'll reply with a tailored quote. Qualifying new clients get their first month at 50% off."
+    "text": "Pricing depends on what your brand needs. Pick your services in the plan builder above or message us on WhatsApp and we'll reply with a tailored quote. Qualifying new clients get their first month at 50% off."
    }
   },
   {
@@ -161,254 +161,418 @@
 </script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
 
-<header class="site-head" id="top">
-  <div class="wrap head-row">
-    <a class="logo" href="/" aria-label="Monetize Studio, home">
-      <img src="/assets/logo-mark-light.png" alt="" width="40" height="40" />
-      <span>Monetize Studio</span>
-    </a>
-    <nav class="head-nav" aria-label="Main">
-      <a href="/#work">Work</a>
-      <a href="/#services">Services</a>
-      <a href="/#packages">Pricing</a>
-      <a href="/#faq">FAQ</a>
-    </nav>
-    <a class="head-cta" href="https://wa.me/923022222667" target="_blank" rel="noopener">WhatsApp us</a>
-  </div>
-</header>
-
-<main id="main">
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <a href="#hero" class="brand" aria-label="Monetize Studio home">
+    <span class="mark">MS</span>
+    <span class="name">Monetize <span>Studio</span></span>
+  </a>
+  <a class="nav-cta" href="https://wa.me/923022222667" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.978-.607z"/></svg>
+    WhatsApp Us
+  </a>
+</nav>
 
 <!-- HERO -->
-<section class="hero dark" id="hero">
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <p class="kicker">Digital marketing agency · Karachi, since 2022</p>
-      <h1>Built to <em>Monetize.</em></h1>
-      <p class="hero-lead">We turn attention into revenue.</p>
-      <p class="hero-body">Monetize Studio shoots the content, runs the Meta ads and builds the websites for fashion labels, architects, restaurants and international brands. One small team, led by the founder, working on your numbers rather than your likes.</p>
-      <div class="hero-actions">
-        <a class="btn btn-gold" href="https://wa.me/923022222667" target="_blank" rel="noopener">Start on WhatsApp</a>
-        <a class="link-arrow" href="#work">See the work</a>
-      </div>
-    </div>
-    <figure class="hero-reel">
-      <div class="reel-frame">
-        <video id="reelVid" data-src="assets/reel.mp4" poster="assets/reel-poster.jpg" muted loop playsinline preload="none" width="432" height="768" aria-label="Short reel from one of our on-site shoot days"></video>
-      </div>
-      <figcaption>From an on-site shoot day. Scripted, shot and edited in-house.</figcaption>
-    </figure>
-  </div>
+<header class="hero" id="hero">
+  <canvas id="particles" aria-hidden="true"></canvas>
+  <div class="hero-grain" aria-hidden="true"></div>
+  <div class="hero-vignette" aria-hidden="true"></div>
   <div class="wrap">
-    <dl class="facts">
-      <div><dt>100M+</dt><dd>views generated for clients</dd></div>
-      <div><dt>1M+</dt><dd>followers built</dd></div>
-      <div><dt>20+</dt><dd>brands scaled</dd></div>
-      <div><dt>255</dt><dd>WhatsApp leads from one Kitchen Hub ad</dd></div>
-    </dl>
+    <span class="eyebrow">Digital Marketing Agency · Karachi</span>
+    <p class="kicker">We Don't Just Run Pages.</p>
+    <h1>We Build <span class="cycle-wrap"><span class="cycle" id="cycle">Dominance</span></span></h1>
+    <p class="sub"><b class="gold-text">Built to Monetize.</b> We turn attention into revenue with content, Meta ads, social media and websites for fashion, architecture, F&amp;B and international brands.</p>
+    <div class="hero-cta">
+      <a class="btn btn-gold" href="#services">See What We Do</a>
+      <a class="btn btn-ghost" href="#packages">View Packages</a>
+    </div>
+  </div>
+  <div class="scroll-hint"><span class="line"></span>Scroll</div>
+</header>
+
+<!-- BRAND SHOWCASE -->
+<section class="brands" aria-label="Brands we've worked with">
+  <p class="brands-lbl"><span>Trusted by 20+ brands</span></p>
+  <div class="brand-row"><div class="brand-track"><span class="bn">Haseeb</span><i class="bsep" aria-hidden="true">✦</i><span class="bn o">Edge Republic</span><i class="bsep" aria-hidden="true">✦</i><span class="bn">Reel Republic</span><i class="bsep" aria-hidden="true">✦</i><span class="bn o">88 Bar</span><i class="bsep" aria-hidden="true">✦</i><span class="bn">Gulf Italia</span><i class="bsep" aria-hidden="true">✦</i><span class="bn o">Kitchen Art</span><i class="bsep" aria-hidden="true">✦</i><span class="bn">Sartoria di Ambassador</span><i class="bsep" aria-hidden="true">✦</i><span aria-hidden="true" class="bn">Haseeb</span><i class="bsep" aria-hidden="true">✦</i><span aria-hidden="true" class="bn o">Edge Republic</span><i class="bsep" aria-hidden="true">✦</i><span aria-hidden="true" class="bn">Reel Republic</span><i class="bsep" aria-hidden="true">✦</i><span aria-hidden="true" class="bn o">88 Bar</span><i class="bsep" aria-hidden="true">✦</i><span aria-hidden="true" class="bn">Gulf Italia</span><i class="bsep" aria-hidden="true">✦</i><span aria-hidden="true" class="bn o">Kitchen Art</span><i class="bsep" aria-hidden="true">✦</i><span aria-hidden="true" class="bn">Sartoria di Ambassador</span><i class="bsep" aria-hidden="true">✦</i></div></div>
+  <div class="brand-row rev"><div class="brand-track"><span class="bn">Kitchen Hub</span><i class="bsep" aria-hidden="true">✦</i><span class="bn o">MHA</span><i class="bsep" aria-hidden="true">✦</i><span class="bn">Treat To Eat</span><i class="bsep" aria-hidden="true">✦</i><span class="bn o">Mukasar Perfumes</span><i class="bsep" aria-hidden="true">✦</i><span class="bn">Pizzeri Crust</span><i class="bsep" aria-hidden="true">✦</i><span class="bn o">Robes &amp; Robes</span><i class="bsep" aria-hidden="true">✦</i><span class="bn">Paradise Kitchen</span><i class="bsep" aria-hidden="true">✦</i><span aria-hidden="true" class="bn">Kitchen Hub</span><i class="bsep" aria-hidden="true">✦</i><span aria-hidden="true" class="bn o">MHA</span><i class="bsep" aria-hidden="true">✦</i><span aria-hidden="true" class="bn">Treat To Eat</span><i class="bsep" aria-hidden="true">✦</i><span aria-hidden="true" class="bn o">Mukasar Perfumes</span><i class="bsep" aria-hidden="true">✦</i><span aria-hidden="true" class="bn">Pizzeri Crust</span><i class="bsep" aria-hidden="true">✦</i><span aria-hidden="true" class="bn o">Robes &amp; Robes</span><i class="bsep" aria-hidden="true">✦</i><span aria-hidden="true" class="bn">Paradise Kitchen</span><i class="bsep" aria-hidden="true">✦</i></div></div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="wrap">
+    <div class="stats-grid">
+      <div class="stat reveal"><div class="num" data-target="100" data-suffix="M+">0</div><div class="lbl">Views Generated</div></div>
+      <div class="stat reveal"><div class="num" data-target="1" data-suffix="M+">0</div><div class="lbl">Followers Built</div></div>
+      <div class="stat reveal"><div class="num" data-target="20" data-suffix="+">0</div><div class="lbl">Brands Scaled</div></div>
+      <div class="stat reveal"><div class="num" data-target="1200" data-suffix="%+">0</div><div class="lbl">Avg Follower Growth</div></div>
+    </div>
   </div>
 </section>
 
-<!-- CLIENT LIST -->
-<section class="clients light" aria-label="Clients">
+<!-- WHAT WE DO (interactive) -->
+<section class="wwd section-pad" id="services">
   <div class="wrap">
-    <p class="clients-line"><span class="label">Clients include</span> Haseeb, Gulf Italia, Mukasar Perfumes, Sartoria di Ambassador, Reel Republic, Edge Republic, Kitchen Hub, Treat To Eat, 88 Bar, MHA, Pizzeri Crust, Paradise Kitchen, Kitchen Art and Robes &amp; Robes.</p>
+    <div class="head-center reveal">
+      <span class="eyebrow">What We Do</span>
+      <h2 class="heading">Don't Read It. <span class="gold-text">Try It.</span></h2>
+      <p class="wwd-sub">Tap a service and watch how we run it.</p>
+    </div>
+    <div class="wwd-grid reveal">
+      <div class="wwd-tabs" role="tablist" aria-label="Our services" aria-orientation="vertical">
+        <button class="wwd-tab" type="button" role="tab" id="tab-content" aria-controls="demo-content" aria-selected="true" data-demo="content">
+          <span class="wwd-name"><span class="nm-full">Content Creation</span><span class="nm-short">Content</span></span>
+          <span class="wwd-body"><span>
+            <span class="wwd-line">Reels, AI-enhanced visuals and on-site shoot days that stop the scroll.</span>
+            <span class="wwd-chips"><i>Short-form reels</i><i>On-site shoot days</i><i>Scripting &amp; direction</i><i>AI product visuals</i></span>
+          </span></span>
+          <span class="wwd-bar"><i></i></span>
+        </button>
+        <button class="wwd-tab" type="button" role="tab" id="tab-social" aria-controls="demo-social" aria-selected="false" tabindex="-1" data-demo="social">
+          <span class="wwd-name"><span class="nm-full">Social Media Management</span><span class="nm-short">Social Media</span></span>
+          <span class="wwd-body"><span>
+            <span class="wwd-line">Strategy, content calendars and full page management, with a report every month.</span>
+            <span class="wwd-chips"><i>Content calendar</i><i>Captions &amp; scheduling</i><i>Community replies</i><i>Monthly report</i></span>
+          </span></span>
+          <span class="wwd-bar"><i></i></span>
+        </button>
+        <button class="wwd-tab" type="button" role="tab" id="tab-ads" aria-controls="demo-ads" aria-selected="false" tabindex="-1" data-demo="ads">
+          <span class="wwd-name"><span class="nm-full">Meta Ads &amp; Influencers</span><span class="nm-short">Meta Ads</span></span>
+          <span class="wwd-body"><span>
+            <span class="wwd-line">We test creatives against each other, cut what loses and put budget behind what wins.</span>
+            <span class="wwd-chips"><i>Meta &amp; Instagram ads</i><i>A/B testing</i><i>Influencer sourcing</i><i>ROAS reporting</i></span>
+          </span></span>
+          <span class="wwd-bar"><i></i></span>
+        </button>
+        <button class="wwd-tab" type="button" role="tab" id="tab-web" aria-controls="demo-web" aria-selected="false" tabindex="-1" data-demo="web">
+          <span class="wwd-name"><span class="nm-full">Websites</span><span class="nm-short">Websites</span></span>
+          <span class="wwd-body"><span>
+            <span class="wwd-line">Stores built to convert the traffic your reels and ads send, then kept sharp every month.</span>
+            <span class="wwd-chips"><i>Custom build</i><i>Mobile first</i><i>SEO foundation</i><i>Monthly upkeep</i></span>
+          </span></span>
+          <span class="wwd-bar"><i></i></span>
+        </button>
+      </div>
+
+      <div class="wwd-stage">
+        <!-- Content demo -->
+        <div class="demo on" id="demo-content" role="tabpanel" aria-labelledby="tab-content">
+          <span class="float-tag t1">Hook in the first second</span>
+          <span class="float-tag t2">Shot at your store</span>
+          <span class="float-tag t3">Captions burned in</span>
+          <button class="phone" id="phone" type="button" aria-label="Tap the reel to like it">
+            <span class="reel">
+              <video class="reel-vid" id="reelVid" data-src="assets/reel.mp4" poster="assets/reel-poster.jpg" muted loop playsinline preload="none" width="432" height="768" aria-hidden="true"></video>
+              <span class="reel-prog" id="reelProg"><i></i><i></i><i></i></span>
+              <span class="reel-rail">
+                <svg id="railHeart" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.1 0 3.5 1.1 4.2 2.3.7-1.2 2.1-2.3 4.2-2.3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8.5 8.5 0 01-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1121 12z"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 3L11 13M22 3l-7 19-4-9-9-4z"/></svg>
+              </span>
+              
+            </span>
+          </button>
+          <p class="demo-hint">Tap the reel</p>
+        </div>
+
+        <!-- Social demo -->
+        <div class="demo" id="demo-social" role="tabpanel" aria-labelledby="tab-social" aria-hidden="true">
+          <div class="cal" id="cal">
+            <div class="cal-day"><span>Mon</span><span class="cal-slot"></span></div>
+            <div class="cal-day"><span>Tue</span><span class="cal-slot"></span></div>
+            <div class="cal-day"><span>Wed</span><span class="cal-slot"></span></div>
+            <div class="cal-day"><span>Thu</span><span class="cal-slot"></span></div>
+            <div class="cal-day"><span>Fri</span><span class="cal-slot"></span></div>
+            <div class="cal-day"><span>Sat</span><span class="cal-slot"></span></div>
+            <div class="cal-day"><span>Sun</span><span class="cal-slot"></span></div>
+          </div>
+          <div class="cal-legend"><span class="lg-reel">Reel</span><span class="lg-car">Carousel</span><span class="lg-story">Story</span></div>
+          <div class="cal-ticks" id="ticks">
+            <span class="tick">Captions written</span><span class="tick">Scheduled</span><span class="tick">Replies handled</span><span class="tick">Report sent</span>
+          </div>
+          <button class="demo-btn" id="planBtn" type="button">Plan another week</button>
+        </div>
+
+        <!-- Ads demo -->
+        <div class="demo" id="demo-ads" role="tabpanel" aria-labelledby="tab-ads" aria-hidden="true">
+          <div class="ab">
+            <div class="ab-card" id="abA"><span class="ab-verdict"></span>
+              <span class="ig">
+                <span class="ig-head"><span class="ig-av">MS</span><span class="ig-who"><b>monetize.studio</b><small>Sponsored</small></span></span>
+                <span class="ig-img a"><span class="ig-line">Your reels get views.<br><em>Do they get orders?</em></span></span>
+                <span class="ig-cta">Send WhatsApp message <span aria-hidden="true">›</span></span>
+              </span>
+              <span class="ab-name">Creative A</span><span class="ab-bar"><i></i></span>
+            </div>
+            <div class="ab-card" id="abB"><span class="ab-verdict"></span>
+              <span class="ig">
+                <span class="ig-head"><span class="ig-av">MS</span><span class="ig-who"><b>monetize.studio</b><small>Sponsored</small></span></span>
+                <span class="ig-img b"><span class="ig-line">We shoot<br><em>at your store.</em></span><span class="ig-rec">● REC</span></span>
+                <span class="ig-cta">Send WhatsApp message <span aria-hidden="true">›</span></span>
+              </span>
+              <span class="ab-name">Creative B</span><span class="ab-bar"><i></i></span>
+            </div>
+          </div>
+          <button class="demo-btn" id="abRun" type="button">Run the test</button>
+          <div class="funnel" aria-label="Seen, clicked, messaged, bought"><span>Seen</span><span>Clicked</span><span>Messaged</span><span>Bought</span></div>
+        </div>
+
+        <!-- Web demo -->
+        <div class="demo" id="demo-web" role="tabpanel" aria-labelledby="tab-web" aria-hidden="true">
+          <div class="seg" role="group" aria-label="Preview size">
+            <button type="button" aria-pressed="true" data-view="desk">Desktop</button>
+            <button type="button" aria-pressed="false" data-view="mob">Mobile</button>
+          </div>
+          <div class="browser build" id="browser">
+            <div class="br-top"><i></i><i></i><i></i><span>yourbrand.com</span></div>
+            <div class="br-body lux">
+              <div class="sk lx-bar">Free delivery nationwide · Order on WhatsApp</div>
+              <div class="sk lx-nav"><span class="lx-menu">Men &nbsp; Women &nbsp; Bridal</span><b>YOURBRAND</b><span class="lx-ic">Search &nbsp; Bag (0)</span></div>
+              <div class="sk lx-hero"><span class="lx-hero-txt"><small>The Wedding Edit · 2026</small><strong>Crafted for<br>the occasion.</strong><em>Shop the collection</em></span></div>
+              <div class="sk lx-grid">
+                <span class="lx-p"><span class="lx-img f1"></span><span class="lx-n">Ivory Raw Silk Kurta</span><span class="lx-pr">Rs 8,500</span></span>
+                <span class="lx-p"><span class="lx-img f2"></span><span class="lx-n">Emerald Velvet Waistcoat</span><span class="lx-pr">Rs 12,900</span></span>
+                <span class="lx-p"><span class="lx-img f3"></span><span class="lx-n">Charcoal Herringbone Suit</span><span class="lx-pr">Rs 34,000</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="wwd-mdesc" id="wwdDesc" aria-live="polite"></div>
+    </div>
   </div>
 </section>
 
-<!-- SELECTED WORK -->
-<section class="work light" id="work">
+
+<!-- SERVICES + INDUSTRIES (SEO: each card links to its own service page) -->
+<section class="seo-svc section-pad" id="industries">
   <div class="wrap">
-    <div class="sec-head">
-      <p class="label">Selected work</p>
-      <h2>What happened after they hired us.</h2>
+    <div class="head-center reveal">
+      <span class="eyebrow">Services &amp; Industries</span>
+      <h2 class="heading">A Digital Marketing Agency <span class="gold-text">in Karachi</span></h2>
+      <p class="wwd-sub">One team for content, ads, social media and websites. Based in Karachi, working with brands across Pakistan and abroad.</p>
     </div>
-
-    <ol class="cases">
-      <li class="case">
-        <span class="case-no">01</span>
-        <div class="case-main">
-          <h3>Reel Republic</h3>
-          <p class="case-meta">Content &amp; entertainment page · Content strategy, production oversight</p>
-        </div>
-        <p class="case-result"><strong>60K followers and 100M+ views</strong> in three months, from a standing start.</p>
-      </li>
-      <li class="case">
-        <span class="case-no">02</span>
-        <div class="case-main">
-          <h3>Haseeb</h3>
-          <p class="case-meta">Premium suits &amp; ethnic wear, Karachi · Website, Meta ads, organic content</p>
-        </div>
-        <p class="case-result"><strong>+400% followers and 120K+ views</strong> in the first 30 days, with a new website taking the orders.</p>
-      </li>
-      <li class="case">
-        <span class="case-no">03</span>
-        <div class="case-main">
-          <h3>Gulf Italia</h3>
-          <p class="case-meta">Premium fabric · Four-month strategy consultancy</p>
-        </div>
-        <p class="case-result"><strong>From B2B wholesale to direct-to-customer</strong>, and its first retail store.</p>
-      </li>
-      <li class="case">
-        <span class="case-no">04</span>
-        <div class="case-main">
-          <h3>Mukasar Perfumes</h3>
-          <p class="case-meta">Luxury fragrance · Content strategy, Meta ads</p>
-        </div>
-        <p class="case-result"><strong>From online-first to several physical retail stalls</strong>, on the back of content and ads.</p>
-      </li>
-      <li class="case">
-        <span class="case-no">05</span>
-        <div class="case-main">
-          <h3>Sartoria di Ambassador</h3>
-          <p class="case-meta">Globally ranked suiting brand · Brand content, social management</p>
-        </div>
-        <p class="case-result"><strong>The full launch</strong>: content plan, shoots and social presence for a top-20 global suiting name.</p>
-      </li>
-    </ol>
-
-    <div class="more-work">
-      <p class="label">Also</p>
-      <ul>
-        <li><b>Kitchen Hub</b>, kitchen manufacturer: one WhatsApp lead ad brought 255 customer messages.</li>
-        <li><b>Treat To Eat</b>, online food business: went from online-only to its own shop within a year.</li>
-        <li><b>Pizzeri Crust</b>, pizza: no website, ad account or page. We built and ran all three.</li>
-        <li><b>MHA</b>, fashion: organic, website and Meta ads launched together from zero.</li>
-        <li><b>Edge Republic</b>, luxury menswear: social presence built from the ground up.</li>
-        <li><b>88 Bar</b>, drinks: an English-first brand voice across the whole menu.</li>
+    <div class="svc-grid reveal">
+      <a class="svc-card" href="meta-ads-agency-karachi/">
+        <h3>Meta Ads Management</h3>
+        <p>Facebook and Instagram ads built to bring in WhatsApp messages, leads and sales, with creatives tested against each other every month.</p>
+        <span class="svc-more">Meta ads in Karachi <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="svc-card" href="social-media-marketing-karachi/">
+        <h3>Social Media Management</h3>
+        <p>Strategy, content calendar, captions, scheduling and community replies, with a clear performance report every month.</p>
+        <span class="svc-more">Social media marketing <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="svc-card" href="content-production-karachi/">
+        <h3>Content Production &amp; Reels</h3>
+        <p>On-site shoot days, scripted short-form reels and AI product visuals made to stop the scroll and get shared.</p>
+        <span class="svc-more">Content production <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="svc-card" href="website-development-karachi/">
+        <h3>Website Development</h3>
+        <p>Fast, mobile-first websites and online stores with an SEO foundation, built to convert the traffic your content and ads send.</p>
+        <span class="svc-more">Website development <span aria-hidden="true">→</span></span>
+      </a>
+    </div>
+    <div class="ind-wrap reveal">
+      <p class="ind-lbl">Industries we grow</p>
+      <ul class="ind-list">
+        <li>Fashion &amp; clothing</li>
+        <li>Architecture &amp; interiors</li>
+        <li>Kitchens &amp; home</li>
+        <li>Restaurants, cafés &amp; F&amp;B</li>
+        <li>Fragrance &amp; beauty</li>
+        <li>E-commerce &amp; D2C</li>
+        <li>Content &amp; media pages</li>
+        <li>International brands</li>
       </ul>
     </div>
   </div>
 </section>
 
-<!-- SERVICES -->
-<section class="services dark" id="services">
+<!-- PACKAGES (plan builder) -->
+<section class="pk section-pad" id="packages">
   <div class="wrap">
-    <div class="sec-head">
-      <p class="label">Services</p>
-      <h2>Four things, done by one team.</h2>
-      <p class="sec-sub">Content, ads, social and your website sit under one roof, so nobody can blame the other agency.</p>
+    <div class="head-center reveal">
+      <span class="eyebrow">Investment</span>
+      <h2 class="heading">Build Your <span class="gold-text">Plan</span></h2>
+      <p class="wwd-sub">Pick what your brand needs. We'll match you to the right package.</p>
     </div>
+    <div class="pk-grid reveal">
+      <div class="pk-ask">
+        <p class="pk-q">What does your brand need?</p>
+        <div class="needs" id="needs">
+          <button class="need" type="button" aria-pressed="false" data-pkg="std">Reels &amp; content</button>
+          <button class="need" type="button" aria-pressed="false" data-pkg="std">Meta ads</button>
+          <button class="need" type="button" aria-pressed="false" data-pkg="std">Captions &amp; scheduling</button>
+          <button class="need" type="button" aria-pressed="false" data-pkg="prem">Influencers</button>
+          <button class="need" type="button" aria-pressed="false" data-pkg="prem">Competitor &amp; strategy reports</button>
+          <button class="need" type="button" aria-pressed="false" data-pkg="web">A new website</button>
+          <button class="need" type="button" aria-pressed="false" data-pkg="care">Website upkeep &amp; SEO</button>
+        </div>
+        <div class="pk-plan" aria-live="polite">
+          <span class="pk-plan-lbl" id="planLbl">Most picked</span>
+          <span class="pk-plan-name gold-text" id="planName">Premium</span>
+          <a class="btn btn-gold pk-send" id="planSend" href="https://wa.me/923022222667" target="_blank" rel="noopener">Send this plan on WhatsApp</a>
+          <span class="pk-note">Pricing is tailored to your brand. We'll reply with a quote.</span>
+        </div>
+      </div>
 
-    <div class="svc">
-      <div class="svc-row">
-        <h3><a href="content-production-karachi/">Content &amp; reels</a></h3>
-        <p>We come to your store, showroom, site or kitchen with a camera. Hook-first scripts, on-site shoot days, edited reels with captions burned in, and AI product visuals when a shoot isn't practical.</p>
-        <a class="link-arrow" href="content-production-karachi/">Content production in Karachi</a>
-      </div>
-      <div class="svc-row">
-        <h3><a href="meta-ads-agency-karachi/">Meta ads</a></h3>
-        <p>Facebook and Instagram campaigns built for WhatsApp messages, leads and sales. Creatives are tested against each other every month; the losers get cut and the budget follows the winners.</p>
-        <a class="link-arrow" href="meta-ads-agency-karachi/">Meta ads agency in Karachi</a>
-      </div>
-      <div class="svc-row">
-        <h3><a href="social-media-marketing-karachi/">Social media</a></h3>
-        <p>Strategy, a monthly content calendar, captions, scheduling and replies to comments and DMs. You get a plain-language report every month: what it cost, what it earned, what's next.</p>
-        <a class="link-arrow" href="social-media-marketing-karachi/">Social media marketing</a>
-      </div>
-      <div class="svc-row">
-        <h3><a href="website-development-karachi/">Websites</a></h3>
-        <p>Fast, mobile-first websites and online stores with WhatsApp ordering and an SEO foundation, built to convert the traffic your reels and ads send. Kept up to date every month if you want.</p>
-        <a class="link-arrow" href="website-development-karachi/">Website development</a>
+      <div class="pk-list">
+        <article class="tkt" data-id="std">
+          <span class="tkt-kind">Monthly</span>
+          <h3>Standard</h3>
+          <p class="tkt-desc">A complete done-for-you social media and ads solution for brands ready to grow online.</p>
+          <div class="tkt-cut"></div>
+          <details>
+            <summary>What's inside</summary>
+            <ul class="feat">
+              <li>Content recording &amp; editing — 16 videos/month</li>
+              <li>Content calendar &amp; scripting</li>
+              <li>Caption writing &amp; scheduling</li>
+              <li>Profile optimization</li>
+              <li>Meta paid ads management</li>
+              <li>Basic analytics &amp; monthly performance report</li>
+            </ul>
+          </details>
+        </article>
+        <article class="tkt" data-id="prem">
+          <span class="badge">Most Popular</span>
+          <span class="tkt-kind">Monthly</span>
+          <h3>Premium</h3>
+          <p class="tkt-desc">Everything in Standard, plus a full-stack growth system built around your brand.</p>
+          <div class="tkt-cut"></div>
+          <details>
+            <summary>What's inside</summary>
+            <ul class="feat">
+              <li>Everything in Standard</li>
+              <li>Influencer sourcing &amp; management — every month</li>
+              <li>Monthly competitor analysis report</li>
+              <li>Brand voice &amp; content strategy document</li>
+              <li>Audience persona guide</li>
+              <li>Monthly hashtag &amp; SEO audit</li>
+              <li>Google Workspace &amp; business tools setup</li>
+            </ul>
+          </details>
+        </article>
+        <article class="tkt" data-id="web">
+          <span class="tkt-kind">One-time</span>
+          <h3>Website Creation</h3>
+          <p class="tkt-desc">A professional website built for your brand, once.</p>
+          <div class="tkt-cut"></div>
+          <details>
+            <summary>What's inside</summary>
+            <ul class="feat">
+              <li>Custom website design &amp; development</li>
+              <li>Mobile optimized</li>
+              <li>SEO foundation setup</li>
+              <li>Google Workspace &amp; domain integration</li>
+              <li>Handover &amp; walkthrough</li>
+            </ul>
+          </details>
+        </article>
+        <article class="tkt" data-id="care">
+          <span class="tkt-kind">Monthly</span>
+          <h3>Website Management</h3>
+          <p class="tkt-desc">Your website, kept fresh, optimized, and performing — every month.</p>
+          <div class="tkt-cut"></div>
+          <details>
+            <summary>What's inside</summary>
+            <ul class="feat">
+              <li>Monthly SEO updates</li>
+              <li>Content &amp; copy updates</li>
+              <li>Performance monitoring &amp; reporting</li>
+              <li>Ongoing fixes &amp; improvements</li>
+            </ul>
+          </details>
+        </article>
       </div>
     </div>
-
-    <p class="industries" id="industries"><span class="label">Industries</span> Fashion and clothing, architecture and interiors, kitchens and home, restaurants and cafés, fragrance and beauty, e-commerce, content pages, and international brands that want a Karachi team.</p>
+    <div class="pkg-foot reveal"><b>Founding Client Offer —</b> First month at 50% off for qualifying brands. Limited slots available.</div>
   </div>
 </section>
 
-<!-- HOW WE WORK / FOUNDER -->
-<section class="founder light" id="founder">
-  <div class="wrap founder-grid">
-    <div>
-      <p class="label">How we work</p>
-      <blockquote>
-        <p>“Pakistan's best brands deserve more than a freelancer who posts twice a week. I work directly with every client. No handoffs, no junior staff.”</p>
-        <footer><strong>Azeem Danish</strong>, founder</footer>
-      </blockquote>
+<!-- WHY US (flip switch) -->
+<section class="vs section-pad" id="difference">
+  <div class="wrap">
+    <div class="vs-head reveal">
+      <div>
+        <span class="eyebrow">Our Edge</span>
+        <h2 class="heading">Why Brands <span class="gold-text">Choose Us</span></h2>
+        <p class="vs-hint">Flip the switch to see what most agencies do instead.</p>
+      </div>
+      <button class="switch" id="vsSwitch" type="button" role="switch" aria-checked="false" aria-label="Compare with a typical agency">
+        <span class="sw-a">Monetize Studio</span><span class="sw-track"><i></i></span><span class="sw-b">Typical agency</span>
+      </button>
     </div>
-    <ul class="principles">
-      <li><h3>We shoot at your store.</h3><p>Not from a laptop across town, and not by editing clips you sent from your phone.</p></li>
-      <li><h3>We measure orders, not likes.</h3><p>Every reel and every ad is judged on messages and sales. The report shows both.</p></li>
-      <li><h3>One team owns the result.</h3><p>Content, ads and website together, so the plan holds from the first view to the checkout.</p></li>
-      <li><h3>We know the buyer.</h3><p>Local taste, local platforms, local prices, done to an international standard.</p></li>
-    </ul>
+    <div class="vs-rows reveal">
+      <div class="vs-row" style="--i:0"><div class="flip">
+        <div class="face front"><h3 class="vs-t"><i class="vs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 8h3.5L8 5.5h8L17.5 8H21v11H3z"/><circle cx="12" cy="13" r="3.6"/></svg></i><span class="vs-tx">We shoot <span>at your store.</span></span></h3><p>On-site shoot days. We're in your space with a camera, not managing your brand from a laptop across town.</p></div>
+        <div class="face back" aria-hidden="true"><h3 class="vs-t"><i class="vs-ic x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 7l10 10M17 7L7 17"/></svg></i><span class="bt">Asks you to send clips.</span></h3><p>Then edits whatever you shot on your phone and calls it content.</p></div>
+      </div></div>
+      <div class="vs-row" style="--i:1"><div class="flip">
+        <div class="face front"><h3 class="vs-t"><i class="vs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg></i><span class="vs-tx">Content built <span>to be shared.</span></span></h3><p>Educational and viral reels made for reach. Every piece is designed to get sent to a friend.</p></div>
+        <div class="face back" aria-hidden="true"><h3 class="vs-t"><i class="vs-ic x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 7l10 10M17 7L7 17"/></svg></i><span class="bt">Posts for likes.</span></h3><p>The views go up, the sales stay flat, and the monthly report still looks great.</p></div>
+      </div></div>
+      <div class="vs-row" style="--i:2"><div class="flip">
+        <div class="face front"><h3 class="vs-t"><i class="vs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M15 14.2c3 .1 5.5 1.9 5.5 4.8"/></svg></i><span class="vs-tx">One team <span>runs everything.</span></span></h3><p>Content, ads and your website under one roof, so nothing falls through the cracks between agencies.</p></div>
+        <div class="face back" aria-hidden="true"><h3 class="vs-t"><i class="vs-ic x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 7l10 10M17 7L7 17"/></svg></i><span class="bt">Three agencies, three invoices.</span></h3><p>Content, ads and website split up, and nobody owns the result.</p></div>
+      </div></div>
+      <div class="vs-row" style="--i:3"><div class="flip">
+        <div class="face front"><h3 class="vs-t"><i class="vs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.9 3.1-6.5 7-6.5s7 2.6 7 6.5"/><path d="M12 13.5l1.4 2.4L12 20l-1.4-4.1z" fill="currentColor" stroke="none"/></svg></i><span class="vs-tx">You talk <span>to the founder.</span></span></h3><p>No handoffs, no junior staff. Azeem works directly with every client.</p></div>
+        <div class="face back" aria-hidden="true"><h3 class="vs-t"><i class="vs-ic x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 7l10 10M17 7L7 17"/></svg></i><span class="bt">Sells you, then disappears.</span></h3><p>A junior takes over your account the week after you sign.</p></div>
+      </div></div>
+      <div class="vs-row" style="--i:4"><div class="flip">
+        <div class="face front"><h3 class="vs-t"><i class="vs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s-7-5.2-7-10a7 7 0 0114 0c0 4.8-7 10-7 10z"/><circle cx="12" cy="11" r="2.5"/></svg></i><span class="vs-tx">We know <span>your market.</span></span></h3><p>We know your customers and what makes them buy, and we pair that with world-class execution.</p></div>
+        <div class="face back" aria-hidden="true"><h3 class="vs-t"><i class="vs-ic x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 7l10 10M17 7L7 17"/></svg></i><span class="bt">Copies foreign trends.</span></h3><p>Content that looks good on someone else's feed and means nothing to your buyer.</p></div>
+      </div></div>
+    </div>
   </div>
 </section>
 
-<!-- PACKAGES -->
-<section class="packages light alt" id="packages">
+<!-- RESULTS WALL
+     Real outcomes only. When clients send real messages, a quotes row can be added here. -->
+<section class="reviews section-pad" id="reviews">
   <div class="wrap">
-    <div class="sec-head">
-      <p class="label">Pricing</p>
-      <h2>Pick a starting point. We'll quote for your brand.</h2>
-      <p class="sec-sub"><b>Founding client offer:</b> your first month at 50% off, for qualifying brands.</p>
+    <div class="head-center reveal">
+      <span class="eyebrow">Proof, Not Promises</span>
+      <h2 class="heading">What We've <span class="gold-text">Delivered</span></h2>
+      <p class="wwd-sub">Real outcomes from brands we've worked with. Hover to pause.</p>
     </div>
-    <div class="plans">
-      <article class="plan">
-        <p class="plan-type">Monthly</p>
-        <h3>Standard</h3>
-        <p class="plan-desc">Done-for-you social media and ads for brands ready to grow online.</p>
-        <ul>
-          <li>16 videos a month, recorded and edited</li>
-          <li>Content calendar and scripts</li>
-          <li>Captions and scheduling</li>
-          <li>Profile optimisation</li>
-          <li>Meta ads management</li>
-          <li>Monthly performance report</li>
-        </ul>
-      </article>
-      <article class="plan plan-pick">
-        <p class="plan-type">Monthly · most chosen</p>
-        <h3>Premium</h3>
-        <p class="plan-desc">Everything in Standard, plus the strategy work behind it.</p>
-        <ul>
-          <li>Influencer sourcing and management</li>
-          <li>Monthly competitor analysis</li>
-          <li>Brand voice and content strategy</li>
-          <li>Audience persona guide</li>
-          <li>Monthly hashtag and SEO audit</li>
-          <li>Google Workspace and tools setup</li>
-        </ul>
-      </article>
-      <article class="plan">
-        <p class="plan-type">One-time</p>
-        <h3>Website</h3>
-        <p class="plan-desc">A professional site or store, built once and handed over.</p>
-        <ul>
-          <li>Custom design and build</li>
-          <li>Mobile-first</li>
-          <li>SEO foundation</li>
-          <li>Domain and Google Workspace</li>
-          <li>Handover walkthrough</li>
-        </ul>
-      </article>
-      <article class="plan">
-        <p class="plan-type">Monthly</p>
-        <h3>Website care</h3>
-        <p class="plan-desc">Your site kept fast, fresh and found.</p>
-        <ul>
-          <li>Monthly SEO updates</li>
-          <li>Content and copy changes</li>
-          <li>Performance monitoring</li>
-          <li>Fixes and improvements</li>
-        </ul>
-      </article>
+  </div>
+  <div class="wall reveal">
+    <div class="wall-row"><div class="wall-track"><article class="res"><div class="res-who"><span><b>Edge Republic</b><small>Luxury menswear</small></span></div><p class="res-out">Building a luxury suiting brand's social presence from the ground up.</p><span class="res-how">Social setup · Reels · Meta Ads</span></article><article class="res"><div class="res-who"><span><b>Reel Republic</b><small>Content &amp; entertainment page</small></span></div><p class="res-out">60K followers and 100M+ views in 3 months.</p><span class="res-how">Content strategy · Production oversight</span></article><article class="res"><div class="res-who"><span><b>Kitchen Hub</b><small>Kitchen manufacturer</small></span></div><p class="res-out">One WhatsApp lead-gen ad brought in 255 customer messages.</p><span class="res-how">Meta Ads · 16 videos/month · Content calendar</span></article><article class="res"><div class="res-who"><span><b>Haseeb</b><small>Premium suits &amp; ethnic wear</small></span></div><p class="res-out">+400% follower growth and 120K+ views in the first 30 days.</p><span class="res-how">Website · Meta Ads · Organic content</span></article><article class="res"><div class="res-who"><span><b>88 Bar</b><small>Drinks brand</small></span></div><p class="res-out">A trendy, English-first brand voice across the whole menu.</p><span class="res-how">Brand voice · Captions · Hashtag strategy</span></article><article class="res"><div class="res-who"><span><b>Treat To Eat</b><small>Online food business</small></span></div><p class="res-out">Went from online-only to its own physical shop within a year.</p><span class="res-how">Social media marketing · Website</span></article><article class="res"><div class="res-who"><span><b>Gulf Italia</b><small>Premium fabric</small></span></div><p class="res-out">Moved from B2B wholesale to D2C and opened its first retail store.</p><span class="res-how">4-month strategy consultancy</span></article><article class="res" aria-hidden="true"><div class="res-who"><span><b>Edge Republic</b><small>Luxury menswear</small></span></div><p class="res-out">Building a luxury suiting brand's social presence from the ground up.</p><span class="res-how">Social setup · Reels · Meta Ads</span></article><article class="res" aria-hidden="true"><div class="res-who"><span><b>Reel Republic</b><small>Content &amp; entertainment page</small></span></div><p class="res-out">60K followers and 100M+ views in 3 months.</p><span class="res-how">Content strategy · Production oversight</span></article><article class="res" aria-hidden="true"><div class="res-who"><span><b>Kitchen Hub</b><small>Kitchen manufacturer</small></span></div><p class="res-out">One WhatsApp lead-gen ad brought in 255 customer messages.</p><span class="res-how">Meta Ads · 16 videos/month · Content calendar</span></article><article class="res" aria-hidden="true"><div class="res-who"><span><b>Haseeb</b><small>Premium suits &amp; ethnic wear</small></span></div><p class="res-out">+400% follower growth and 120K+ views in the first 30 days.</p><span class="res-how">Website · Meta Ads · Organic content</span></article><article class="res" aria-hidden="true"><div class="res-who"><span><b>88 Bar</b><small>Drinks brand</small></span></div><p class="res-out">A trendy, English-first brand voice across the whole menu.</p><span class="res-how">Brand voice · Captions · Hashtag strategy</span></article><article class="res" aria-hidden="true"><div class="res-who"><span><b>Treat To Eat</b><small>Online food business</small></span></div><p class="res-out">Went from online-only to its own physical shop within a year.</p><span class="res-how">Social media marketing · Website</span></article><article class="res" aria-hidden="true"><div class="res-who"><span><b>Gulf Italia</b><small>Premium fabric</small></span></div><p class="res-out">Moved from B2B wholesale to D2C and opened its first retail store.</p><span class="res-how">4-month strategy consultancy</span></article></div></div>
+    <div class="wall-row rev"><div class="wall-track"><article class="res"><div class="res-who"><span><b>Mukasar Perfumes</b><small>Luxury fragrance</small></span></div><p class="res-out">Scaled from online-first to multiple physical retail stalls.</p><span class="res-how">Content strategy · Meta Ads</span></article><article class="res"><div class="res-who"><span><b>Sartoria di Ambassador</b><small>Top 20 global suiting brand</small></span></div><p class="res-out">Complete launch architecture for a globally ranked suiting brand.</p><span class="res-how">Brand content · Social management</span></article><article class="res"><div class="res-who"><span><b>MHA</b><small>Fashion brand</small></span></div><p class="res-out">Built from zero: organic presence, website and Meta ads, all at once.</p><span class="res-how">Social · Website · Meta Ads</span></article><article class="res"><div class="res-who"><span><b>Pizzeri Crust</b><small>Pizza &amp; fast food</small></span></div><p class="res-out">No website, no ad account, no page. We built and ran all three.</p><span class="res-how">Website · Meta Ads · Social setup</span></article><article class="res"><div class="res-who"><span><b>Paradise Kitchen</b><small>Kitchen design</small></span></div><p class="res-out">A steady organic and paid presence that matches the craftsmanship.</p><span class="res-how">Organic marketing · Meta Ads</span></article><article class="res"><div class="res-who"><span><b>Robes &amp; Robes</b><small>Fashion e-commerce</small></span></div><p class="res-out">Store operations run day to day, behind the scenes.</p><span class="res-how">E-commerce management</span></article><article class="res" aria-hidden="true"><div class="res-who"><span><b>Mukasar Perfumes</b><small>Luxury fragrance</small></span></div><p class="res-out">Scaled from online-first to multiple physical retail stalls.</p><span class="res-how">Content strategy · Meta Ads</span></article><article class="res" aria-hidden="true"><div class="res-who"><span><b>Sartoria di Ambassador</b><small>Top 20 global suiting brand</small></span></div><p class="res-out">Complete launch architecture for a globally ranked suiting brand.</p><span class="res-how">Brand content · Social management</span></article><article class="res" aria-hidden="true"><div class="res-who"><span><b>MHA</b><small>Fashion brand</small></span></div><p class="res-out">Built from zero: organic presence, website and Meta ads, all at once.</p><span class="res-how">Social · Website · Meta Ads</span></article><article class="res" aria-hidden="true"><div class="res-who"><span><b>Pizzeri Crust</b><small>Pizza &amp; fast food</small></span></div><p class="res-out">No website, no ad account, no page. We built and ran all three.</p><span class="res-how">Website · Meta Ads · Social setup</span></article><article class="res" aria-hidden="true"><div class="res-who"><span><b>Paradise Kitchen</b><small>Kitchen design</small></span></div><p class="res-out">A steady organic and paid presence that matches the craftsmanship.</p><span class="res-how">Organic marketing · Meta Ads</span></article><article class="res" aria-hidden="true"><div class="res-who"><span><b>Robes &amp; Robes</b><small>Fashion e-commerce</small></span></div><p class="res-out">Store operations run day to day, behind the scenes.</p><span class="res-how">E-commerce management</span></article></div></div>
+  </div>
+</section>
+
+<!-- FOUNDER -->
+<section class="founder section-pad" id="founder">
+  <div class="wrap">
+    <div class="founder-solo reveal">
+      <span class="eyebrow">The Team</span>
+      <h2 class="heading" style="margin-bottom:6px">The Strategist <span class="gold-text">Behind It</span></h2>
+      <p class="founder-quote">"I built Monetize Studio because Pakistan's best brands deserve more than a freelancer who posts twice a week. I work directly with every client — no handoffs, no junior staff, no excuses. From scaling a content page to 100 million views to directing marketing for globally ranked brands, I bring the full range to every engagement."</p>
+      <div class="founder-name">Azeem Danish</div>
+      <div class="founder-role">Founder &amp; Brand Strategist, Monetize Studio</div>
+      <div class="founder-stats">
+        <div><div class="num">100M+</div><div class="lbl">Views</div></div>
+        <div><div class="num">Since 2022</div><div class="lbl">Building</div></div>
+        <div><div class="num">20+</div><div class="lbl">Brands</div></div>
+      </div>
     </div>
-    <p class="plans-cta"><a class="btn btn-dark" href="https://wa.me/923022222667?text=Hi%20Monetize%20Studio%2C%20I%27d%20like%20a%20quote." target="_blank" rel="noopener">Ask for a quote on WhatsApp</a></p>
   </div>
 </section>
 
 <!-- FAQ -->
-<section class="faq light" id="faq">
-  <div class="wrap faq-grid">
-    <div class="sec-head">
-      <p class="label">FAQ</p>
-      <h2>Questions people ask before they call.</h2>
+<section class="faq section-pad" id="faq">
+  <div class="wrap">
+    <div class="head-center reveal">
+      <span class="eyebrow">FAQ</span>
+      <h2 class="heading">Questions, <span class="gold-text">Answered</span></h2>
     </div>
-    <div class="faq-list">
+    <div class="faq-list reveal">
       <details class="faq-item">
         <summary><h3>What does Monetize Studio do?</h3></summary>
         <p>Monetize Studio is a digital marketing agency in Karachi. We run Meta ads (Facebook and Instagram), manage social media, produce reels and content on-site, and build websites, all under one team so content, ads and your site work together to bring in revenue.</p>
@@ -423,7 +587,7 @@
       </details>
       <details class="faq-item">
         <summary><h3>How much do your services cost?</h3></summary>
-        <p>Pricing depends on what your brand needs. Look at the packages above, then message us on WhatsApp and we'll reply with a tailored quote. Qualifying new clients get their first month at 50% off.</p>
+        <p>Pricing depends on what your brand needs. Pick your services in the plan builder above or message us on WhatsApp and we'll reply with a tailored quote. Qualifying new clients get their first month at 50% off.</p>
       </details>
       <details class="faq-item">
         <summary><h3>How soon will I see results from Meta ads?</h3></summary>
@@ -437,56 +601,68 @@
   </div>
 </section>
 
-<!-- CONTACT -->
-<section class="contact dark" id="contact">
-  <div class="wrap">
-    <p class="label">Contact</p>
-    <h2>Tell us what you sell.<br /><em>We'll tell you how to sell more.</em></h2>
-    <div class="contact-rows">
-      <a href="https://wa.me/923022222667" target="_blank" rel="noopener"><span>WhatsApp</span>+92 302 2222667</a>
-      <a href="mailto:monitizestudio@gmail.com"><span>Email</span>monitizestudio@gmail.com</a>
-      <a href="https://instagram.com/monetize.studio" target="_blank" rel="noopener"><span>Instagram</span>@monetize.studio</a>
+<!-- CTA -->
+<section class="cta-final section-pad" id="cta-footer">
+  <div class="wrap reveal">
+    <h2>Ready to <em>Dominate?</em></h2>
+    <p>Limited client slots available. Let's talk.</p>
+    <div class="hero-cta">
+      <a class="btn btn-gold" href="https://wa.me/923022222667" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="17" height="17"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.978-.607z"/></svg>
+        WhatsApp Us
+      </a>
+      <a class="btn btn-ghost" href="mailto:monitizestudio@gmail.com">Email Us</a>
     </div>
   </div>
 </section>
 
-</main>
-
-<footer class="site-foot">
-  <div class="wrap foot-grid">
-    <div class="foot-brand">
-      <img src="/assets/logo-mark-light.png" alt="Monetize Studio logo" width="48" height="48" />
-      <p><strong>Monetize Studio</strong><br />Built to Monetize.<br />Digital marketing agency, Karachi, Pakistan.</p>
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-connect reveal">
+      <span class="eyebrow">Follow the Studio</span>
+      <h3 class="foot-h">Ads that convert. Content that stops the scroll. <span class="gold-text">Come follow along.</span></h3>
+      <div class="social-row">
+        <a class="social-btn" href="https://instagram.com/monetize.studio" target="_blank" rel="noopener" aria-label="Instagram — @monetize.studio">
+          <span class="sb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/></svg></span>
+          <span class="sb-txt"><b>Instagram</b><small>@monetize.studio</small></span>
+        </a>
+        <a class="social-btn" href="https://www.tiktok.com/@monetize_studio" target="_blank" rel="noopener" aria-label="TikTok — @monetize_studio">
+          <span class="sb-ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.53.02C13.84 0 15.14.01 16.44 0c.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></span>
+          <span class="sb-txt"><b>TikTok</b><small>@monetize_studio</small></span>
+        </a>
+        <a class="social-btn" href="https://www.linkedin.com/in/azeemdanish-monetizestudio" target="_blank" rel="noopener" aria-label="LinkedIn — Azeem Danish">
+          <span class="sb-ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.76 0-5 2.24-5 5v14c0 2.76 2.24 5 5 5h14c2.76 0 5-2.24 5-5v-14c0-2.76-2.24-5-5-5zM8 19h-3v-9h3v9zm-1.5-10.28c-.97 0-1.75-.79-1.75-1.75s.78-1.75 1.75-1.75 1.75.79 1.75 1.75-.78 1.75-1.75 1.75zm13.5 10.28h-3v-4.5c0-1.07-.02-2.45-1.5-2.45-1.5 0-1.73 1.17-1.73 2.38v4.57h-3v-9h2.88v1.23h.04c.4-.76 1.38-1.56 2.84-1.56 3.04 0 3.6 2 3.6 4.59v4.74z"/></svg></span>
+          <span class="sb-txt"><b>LinkedIn</b><small>Azeem Danish</small></span>
+        </a>
+      </div>
     </div>
-    <nav class="foot-col" aria-label="Services">
-      <p class="label">Services</p>
-      <a href="/meta-ads-agency-karachi/">Meta ads agency Karachi</a>
-      <a href="/social-media-marketing-karachi/">Social media marketing</a>
-      <a href="/content-production-karachi/">Content production &amp; reels</a>
-      <a href="/website-development-karachi/">Website development</a>
+    <nav class="foot-links" aria-label="Services">
+      <a href="meta-ads-agency-karachi/">Meta Ads Agency Karachi</a>
+      <a href="social-media-marketing-karachi/">Social Media Marketing</a>
+      <a href="content-production-karachi/">Content Production &amp; Reels</a>
+      <a href="website-development-karachi/">Website Development</a>
+      <a href="#faq">FAQ</a>
     </nav>
-    <nav class="foot-col" aria-label="Studio">
-      <p class="label">Studio</p>
-      <a href="/#work">Work</a>
-      <a href="/#packages">Pricing</a>
-      <a href="/#faq">FAQ</a>
-      <a href="/#contact">Contact</a>
-    </nav>
-    <nav class="foot-col" aria-label="Follow">
-      <p class="label">Follow</p>
-      <a href="https://instagram.com/monetize.studio" target="_blank" rel="noopener">Instagram</a>
-      <a href="https://www.tiktok.com/@monetize_studio" target="_blank" rel="noopener">TikTok</a>
-      <a href="https://www.linkedin.com/in/azeemdanish-monetizestudio/" target="_blank" rel="noopener">LinkedIn</a>
-    </nav>
+    <div class="foot-bottom">
+      <div class="socials">
+        <a class="soc" href="https://wa.me/923022222667" target="_blank" rel="noopener" aria-label="WhatsApp">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.978-.607z"/></svg>
+        </a>
+        <a class="soc" href="mailto:monitizestudio@gmail.com" aria-label="Email">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+        </a>
+      </div>
+      <div class="foot-copy">© 2026 Monetize Studio · Digital Marketing Agency, Karachi, Pakistan · Built to Monetize</div>
+    </div>
   </div>
-  <div class="wrap foot-base"><span>© 2026 Monetize Studio</span><span>Karachi · working worldwide</span></div>
 </footer>
 
-
+<!-- FLOATING WHATSAPP -->
 <a class="wa-float" id="waFloat" href="https://wa.me/923022222667" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
-  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.978-.607z"/></svg>
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.978-.607zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
 </a>
 
-<script src="/assets/site.js" defer></script>
+<script src="assets/site.js" defer></script>
 </body>
 </html>
