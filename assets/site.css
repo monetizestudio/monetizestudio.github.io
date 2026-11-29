@@ -84,6 +84,7 @@
     border:1px solid var(--line);
     color:var(--gold);font-weight:700;font-size:15px;letter-spacing:.02em;
   }
+  .brand .mark-img{width:34px;height:auto;display:block}
   .brand .name{font-size:16px}
   .brand .name span{color:var(--gold)}
   .nav-cta{
@@ -138,7 +139,6 @@
     -webkit-background-clip:text;background-clip:text;
     -webkit-text-fill-color:transparent;color:transparent;
     transition:opacity .45s var(--ease),transform .45s var(--ease);
-    animation:sheen 6s linear infinite;
   }
   .cycle.swap{opacity:0;transform:translateY(-14px)}
   @keyframes sheen{to{background-position:200% center}}
