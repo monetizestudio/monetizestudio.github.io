@@ -103,6 +103,7 @@ button:focus,a:focus{outline:2px solid #fff;outline-offset:2px}
 <section id="s1">
   <h1 tabindex="-1">Your free shoot day</h1>
   <p class="sub">We come to you in Karachi and film. You only pay for the finished videos you want.</p>
+  <p class="note" id="spots" hidden></p>
   <ul class="deal">
     <li><b>Free</b>Shoot day</li>
     <li><b><span id="base"></span></b>Each finished video</li>
@@ -154,7 +155,12 @@ button:focus,a:focus{outline:2px solid #fff;outline-offset:2px}
   var PERK_VIDEOS = 3;                    // perks lower the price of this many videos; the rest are full price
   var MIN_PAID = 3;                       // smallest order, unless perks make the videos free
   var MAX_EACH = 30;                      // most videos of one type
-  var FIRST_DAY = [2026, 12, 26], LAST_DAY = [2027, 1, 3];
+  // Rounds: each one takes over by itself at its start time (Karachi time, UTC+5). note shows on the first screen.
+  var FIRST_DAY = [2026, 12, 26];
+  var ROUNDS = [
+    { starts: '2026-12-24T00:00:00+05:00', last: [2027, 1, 3], note: '' },
+    { starts: '2026-12-26T00:00:00+05:00', last: [2027, 1, 10], note: '5 spots are open, for shoots up to 10 January.' }
+  ];
   // samples: [file in the v folder without .mp4, title, size shown]. Each needs a .mp4 and a .jpg in v/.
   // With an empty list, no "Watch samples" button is shown.
   var TYPES = [
@@ -209,6 +215,10 @@ button:focus,a:focus{outline:2px solid #fff;outline-offset:2px}
     var u = unit(), n = count(), a = Math.min(n, PERK_VIDEOS), b = n - a;
     return { unit: u, n: n, first: a, rest: b, total: a * u + b * PRICE, perks: u < PRICE };
   }
+  var ROUND = ROUNDS[0];
+  each(ROUNDS, function (x) { if (new Date().getTime() >= Date.parse(x.starts)) ROUND = x; });
+  var LAST_DAY = ROUND.last;
+  $('spots').textContent = ROUND.note; $('spots').hidden = !ROUND.note;
   function short(o) { return Math.max(0, o.unit ? MIN_PAID - o.n : 0); }
   function videos(n) { return n + (n === 1 ? ' video' : ' videos'); }
   function perkNames() {
