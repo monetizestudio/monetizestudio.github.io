@@ -22,7 +22,7 @@ header{padding:16px 0;font-weight:600}
 header img{width:32px;height:32px;vertical-align:middle;margin-right:10px;object-fit:contain}
 header span{color:#B8975A}
 #prog{height:3px;background:#242424}
-#prog i{display:block;height:3px;width:20%;background:#B8975A;transition:width .25s}
+#prog i{display:block;height:3px;width:25%;background:#B8975A;transition:width .25s}
 h1{font-size:36px;line-height:1.1;letter-spacing:-.02em;margin:32px 0 12px}
 h2{font-size:27px;line-height:1.15;letter-spacing:-.01em;margin:28px 0 6px}
 h1:focus,h2:focus{outline:0}
@@ -42,11 +42,21 @@ input[type=text]:focus{border-color:#D8BE86;outline:2px solid #B8975A}
 .opt b{font-weight:600}
 .opt .save{float:right;margin-left:10px;color:#D8BE86;font-weight:600}
 .opt.on{border-color:#B8975A;background:#1a150c}
-.opt .see{display:inline-block;padding:0 14px 14px 50px;font-size:15px}
-.qty{text-align:center;margin:28px 0 20px}
-.qty button{width:60px;height:60px;border-radius:50%;border:1px solid #B8975A;background:#000;color:#fff;font:400 30px/1 Arial,sans-serif;cursor:pointer}
+.more{display:block;width:100%;min-height:48px;padding:10px 14px 12px 50px;text-align:left;background:none;border:0;color:#D8BE86;font:inherit;cursor:pointer}
+.more:before{content:"\25B8";display:inline-block;width:18px}
+.more[aria-expanded=true]:before{content:"\25BE"}
+.reel{overflow-x:auto;-webkit-overflow-scrolling:touch;white-space:nowrap;padding:2px 14px 14px;font-size:0}
+.clip{display:inline-block;vertical-align:top;width:200px;margin-right:12px;white-space:normal}
+.clip button,.clip video{display:block;width:200px;height:356px;border-radius:10px;background:#1c1c1c center/cover no-repeat;border:0;padding:0}
+.clip button{position:relative;cursor:pointer}
+.clip button:before{content:"";position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(0,0,0,.72);border:2px solid #fff;box-sizing:border-box}
+.clip button:after{content:"";position:absolute;left:50%;top:50%;margin:-12px 0 0 -7px;border:12px solid transparent;border-left:20px solid #fff;border-right:0}
+.clip small{margin-top:6px}
+.qty{padding:0 14px 14px 50px}
+.qty span{margin-right:12px}
+.qty button{width:46px;height:46px;border-radius:50%;border:1px solid #B8975A;background:#000;color:#fff;font:400 24px/1 Arial,sans-serif;cursor:pointer;vertical-align:middle}
 .qty button:disabled{opacity:.3}
-.qty output{display:inline-block;width:120px;font-size:60px;font-weight:700;line-height:1;vertical-align:middle}
+.qty output{display:inline-block;width:46px;text-align:center;font-size:22px;font-weight:700;vertical-align:middle}
 .note{border-radius:10px;background:#1a150c;color:#eadcb8;padding:12px 14px;margin:14px 0}
 .err{color:#ff9c8f;font-weight:600;margin:14px 0 0}
 .days{margin:12px -4px 8px;overflow:hidden}
@@ -96,7 +106,7 @@ button:focus,a:focus{outline:2px solid #fff;outline-offset:2px}
   <ul class="deal">
     <li><b>Free</b>Shoot day</li>
     <li><b><span id="base"></span></b>Each finished video</li>
-    <li><b><span id="low"></span> or less</b>With perks</li>
+    <li><b><span id="low"></span> or less</b>With perks, first <span class="cap"></span></li>
   </ul>
   <label class="f" for="biz">Business name</label><input type="text" id="biz" maxlength="80" autocomplete="organization">
   <label class="f" for="ig">Instagram page or link</label><input type="text" id="ig" maxlength="120" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="@yourbrand">
@@ -106,24 +116,18 @@ button:focus,a:focus{outline:2px solid #fff;outline-offset:2px}
 
 <section id="s2" hidden>
   <h2 tabindex="-1">Which videos do you want?</h2>
-  <p class="sub">Tick as many as you like.</p>
+  <p class="sub">Watch the samples, tick what you want, and choose how many of each. The minimum is <span class="min"></span> videos in total, unless your perks make them free.</p>
   <div id="types"></div>
 </section>
 
 <section id="s3" hidden>
-  <h2 tabindex="-1">How many videos?</h2>
-  <p class="sub" id="qhelp"></p>
-  <div class="qty"><button type="button" id="less" aria-label="One less">&minus;</button><output id="qty" aria-live="polite"></output><button type="button" id="more" aria-label="One more">+</button></div>
-</section>
-
-<section id="s4" hidden>
   <h2 tabindex="-1">Bring your price down</h2>
-  <p class="sub">Tick the perks you can do. Each one lowers the price of every video.</p>
+  <p class="sub">Tick the perks you can do. They lower the price of your first <span class="cap"></span> videos. After that, each video is <span class="full"></span>.</p>
   <div id="perks"></div>
   <p class="note" id="freeNote" hidden></p>
 </section>
 
-<section id="s5" hidden>
+<section id="s4" hidden>
   <h2 tabindex="-1">Pick a day and send</h2>
   <p class="sub">Choose the day that suits you best. We'll confirm it on WhatsApp.</p>
   <div class="days" id="days" role="radiogroup" aria-label="Preferred day"></div>
@@ -147,17 +151,24 @@ button:focus,a:focus{outline:2px solid #fff;outline-offset:2px}
   /* ===== SETTINGS ===== */
   var WHATSAPP = '923099222667', WHATSAPP_SHOWN = '0309 9222667';
   var PRICE = 6000;                       // Rs per finished video, before perks
-  var MIN_PAID = 5, MAX_PAID = 20;        // how many videos a paying brand can order
-  var MAX_FREE = 3;                       // how many videos when the price reaches zero
+  var PERK_VIDEOS = 3;                    // perks lower the price of this many videos; the rest are full price
+  var MIN_PAID = 3;                       // smallest order, unless perks make the videos free
+  var MAX_EACH = 30;                      // most videos of one type
   var FIRST_DAY = [2026, 12, 26], LAST_DAY = [2027, 1, 3];
-  // sample: paste an Instagram link between the quotes. While it is empty, no link is shown.
+  // samples: [file in the v folder without .mp4, title, size shown]. Each needs a .mp4 and a .jpg in v/.
+  // With an empty list, no "Watch samples" button is shown.
   var TYPES = [
-    { name: 'Product showcase',     info: 'Your products up close, looking their best.', sample: '' },
-    { name: 'Talking head',         info: 'You or your team speaking to the camera.', sample: '' },
-    { name: 'Behind the scenes',    info: 'How your work gets done, and who does it.', sample: '' },
-    { name: 'Customer review',      info: 'A happy customer sharing their experience.', sample: '' },
-    { name: 'Offer or ad video',    info: 'A short video about one offer, ready to run as an ad.', sample: '' },
-    { name: 'Cinematic brand film', info: 'A polished film that shows what your brand is about.', sample: '' }
+    { id: 'product', name: 'Product showcase', info: 'Your products up close, looking their best.', samples: [
+      ['reverb', 'Reverb headset', '1.9 MB'], ['beat', 'Beat headset', '1.4 MB'], ['aura', 'Aura headset', '1.4 MB'], ['note', 'Note headset', '1.8 MB'], ['wardrobe-explained', 'Glass wardrobe, explained', '3.9 MB']] },
+    { id: 'talking', name: 'Talking head', info: 'Someone speaking to the camera about your business.', samples: [
+      ['headsets', 'Headsets', '4.5 MB'], ['gaming-chairs', 'Gaming chairs', '3.3 MB'], ['wardrobe-talk', 'Glass wardrobe', '2.7 MB']] },
+    { id: 'unboxing', name: 'Unboxing', info: 'Your product coming out of the box for the first time.', samples: [
+      ['beat-colours-unboxing', 'Beat headset, 3 colours', '0.7 MB'], ['beat-unboxing', 'Beat headset', '1.5 MB'], ['melody-unboxing', 'Melody headset', '1.7 MB'], ['sync-unboxing', 'Sync headset', '3.0 MB'], ['harmony-unboxing', 'Harmony headset', '3.1 MB']] },
+    { id: 'cinematic', name: 'Cinematic brand film', info: 'A polished film that shows what your brand is about.', samples: [
+      ['wardrobe-cinematic', 'Glass wardrobe', '1.5 MB'], ['kitchen-walkthrough', 'Kitchen walkthrough', '0.6 MB'], ['kitchen-details', 'Kitchen details', '0.7 MB']] },
+    { id: 'ad', name: 'Offer or ad video', info: 'A short video about one offer, ready to run as an ad.', samples: [
+      ['headset-ad-dark', 'Headset ad 1', '0.8 MB'], ['headset-ad-light', 'Headset ad 2', '0.9 MB']] },
+    { id: 'bts', name: 'Behind the scenes', info: 'How your work gets done, and who does it.', samples: [] }
   ];
   // needs: ticking this perk also ticks that one
   var PERKS = [
@@ -170,8 +181,8 @@ button:focus,a:focus{outline:2px solid #fff;outline-offset:2px}
   ];
   /* ===== END OF SETTINGS ===== */
 
-  var LAST = 5, KEY = 'ms-shoot';
-  var S = { biz: '', ig: '', area: '', sell: '', types: {}, perks: {}, paid: MIN_PAID, free: MAX_FREE, day: '' };
+  var LAST = 4, KEY = 'ms-shoot-2';
+  var S = { biz: '', ig: '', area: '', sell: '', types: {}, perks: {}, day: '' };
   var step = 1, FIELDS = ['biz', 'ig', 'area', 'sell'];
   function $(id) { return document.getElementById(id); }
   function rs(n) { return n === 0 ? 'Free' : 'Rs ' + String(n).replace(/\B(?=(\d{3})+$)/g, ','); }
@@ -193,34 +204,79 @@ button:focus,a:focus{outline:2px solid #fff;outline-offset:2px}
     each(PERKS, function (k) { if (!/followers/.test(k.name)) p -= k.save; });
     return Math.max(0, p);
   }
-  function count() { return unit() ? S.paid : S.free; }
+  function count() { var n = 0; each(TYPES, function (t) { n += S.types[t.id] || 0; }); return n; }
+  function order() {                      // the first PERK_VIDEOS at the perk price, the rest at full price
+    var u = unit(), n = count(), a = Math.min(n, PERK_VIDEOS), b = n - a;
+    return { unit: u, n: n, first: a, rest: b, total: a * u + b * PRICE, perks: u < PRICE };
+  }
+  function short(o) { return Math.max(0, o.unit ? MIN_PAID - o.n : 0); }
   function videos(n) { return n + (n === 1 ? ' video' : ' videos'); }
-  function chosen(list, map, key) {
+  function perkNames() {
     var out = [];
-    each(list, function (x) { if (map[x[key]]) out.push(x.name); });
+    each(PERKS, function (p) { if (S.perks[p.id]) out.push(p.name); });
     return out;
   }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
 
   /* build the lists */
-  function option(box, id, title, info, save, link, change) {
-    var d = document.createElement('div'), l = document.createElement('label'), c = document.createElement('input');
-    d.className = 'opt'; c.type = 'checkbox'; c.id = id; l.htmlFor = id;
-    if (save) { var s = document.createElement('span'); s.className = 'save'; s.textContent = '\u2212' + rs(save); l.appendChild(s); }
-    var b = document.createElement('b'), i = document.createElement('small');
-    b.textContent = title; i.textContent = info; l.appendChild(b); l.appendChild(i);
+  function option(box, id, title, info, save, change) {
+    var d = el('div', 'opt'), l = el('label'), c = el('input');
+    c.type = 'checkbox'; c.id = id; l.htmlFor = id;
+    if (save) l.appendChild(el('span', 'save', '\u2212' + rs(save)));
+    l.appendChild(el('b', '', title)); l.appendChild(el('small', '', info));
     d.appendChild(c); d.appendChild(l);
-    if (link) {
-      var a = document.createElement('a'); a.className = 'see'; a.href = link; a.target = '_blank'; a.rel = 'noopener';
-      a.textContent = 'See sample'; a.setAttribute('aria-label', 'See sample: ' + title); d.appendChild(a);
-    }
     c.onchange = function () { change(c.checked); draw(); };
     box.appendChild(d);
+    return d;
   }
-  each(TYPES, function (t, i) {
-    option($('types'), 't' + i, t.name, t.info, 0, t.sample, function (on) { S.types[t.name] = on; });
+
+  /* samples: posters load when a type is opened, a video only when play is pressed */
+  function pauseAll(but) { each(document.getElementsByTagName('video'), function (v) { if (v !== but) v.pause(); }); }
+  function clip(file, title, size) {
+    var box = el('div', 'clip'), b = el('button'), note = el('small', '', title + ', ' + size);
+    b.type = 'button'; b.setAttribute('aria-label', 'Play ' + title);
+    b.style.backgroundImage = 'url(v/' + file + '.jpg)';
+    b.onclick = function () {
+      var v = el('video');
+      v.controls = true; v.preload = 'none'; v.poster = 'v/' + file + '.jpg';
+      v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', ''); v.setAttribute('aria-label', title);
+      v.onplay = function () { pauseAll(v); };
+      v.onwaiting = function () { note.textContent = title + ', loading\u2026'; };
+      v.onplaying = function () { note.textContent = title; };
+      v.onerror = function () {
+        if (v.parentNode) box.replaceChild(b, v);
+        note.textContent = title + ' didn\u2019t load. Check your internet and press play again.';
+      };
+      v.src = 'v/' + file + '.mp4';
+      box.replaceChild(v, b);
+      note.textContent = title + ', loading\u2026';
+      var p = v.play(); if (p && p['catch']) p['catch'](function () {});
+      v.focus();
+    };
+    box.appendChild(b); box.appendChild(note);
+    return box;
+  }
+  each(TYPES, function (t) {
+    var d = option($('types'), 't-' + t.id, t.name, t.info, 0, function (on) { S.types[t.id] = on ? 1 : 0; });
+    var q = el('div', 'qty'), less = el('button', '', '\u2212'), out = el('output'), more = el('button', '', '+');
+    q.id = 'q-' + t.id; less.type = more.type = 'button';
+    less.setAttribute('aria-label', 'One less ' + t.name); more.setAttribute('aria-label', 'One more ' + t.name);
+    out.setAttribute('aria-live', 'polite');
+    less.onclick = function () { S.types[t.id]--; draw(); if (!S.types[t.id]) $('t-' + t.id).focus(); };
+    more.onclick = function () { S.types[t.id]++; draw(); };
+    q.appendChild(el('span', '', 'How many?')); q.appendChild(less); q.appendChild(out); q.appendChild(more); d.appendChild(q);
+    if (!t.samples.length) return;
+    var m = el('button', 'more', t.samples.length === 1 ? 'Watch a sample' : 'Watch ' + t.samples.length + ' samples'), reel = el('div', 'reel');
+    m.type = 'button'; m.setAttribute('aria-expanded', 'false'); reel.hidden = true;
+    m.onclick = function () {
+      if (!reel.firstChild) each(t.samples, function (x) { reel.appendChild(clip(x[0], x[1], x[2])); });
+      reel.hidden = !reel.hidden; m.setAttribute('aria-expanded', String(!reel.hidden));
+      if (reel.hidden) pauseAll();
+    };
+    d.appendChild(m); d.appendChild(reel);
   });
   each(PERKS, function (p) {
-    option($('perks'), 'p-' + p.id, p.name, p.info, p.save, '', function (on) {
+    option($('perks'), 'p-' + p.id, p.name, p.info, p.save, function (on) {
       S.perks[p.id] = on;
       if (on && p.needs) S.perks[p.needs] = true;
       if (!on) each(PERKS, function (q) { if (q.needs === p.id) S.perks[q.id] = false; });
@@ -244,14 +300,17 @@ button:focus,a:focus{outline:2px solid #fff;outline-offset:2px}
   })();
 
   function summary() {
-    var u = unit(), n = count(), perks = chosen(PERKS, S.perks, 'id');
-    var rows = [
-      ['Business', S.biz], ['Instagram', S.ig], ['Area', S.area], ['Sells', S.sell],
-      ['Videos', chosen(TYPES, S.types, 'name').join(', ')], ['How many', String(n)],
-      ['Perks', perks.length ? perks.join(', ') : 'None'], ['Preferred day', S.day || 'Not picked yet'],
-      ['Shoot day', 'Free'], ['Price per video', rs(u)], ['Total', rs(u * n)]
-    ];
-    if (u) rows.push(['Half to confirm', rs(u * n / 2)]);
+    var o = order(), perks = perkNames();
+    var rows = [['Business', S.biz], ['Instagram', S.ig], ['Area', S.area], ['Sells', S.sell]];
+    each(TYPES, function (t) { if (S.types[t.id]) rows.push([t.name, videos(S.types[t.id])]); });
+    rows.push(['Perks', perks.length ? perks.join(', ') : 'None'], ['Preferred day', S.day || 'Not picked yet'], ['Shoot day', 'Free']);
+    if (!o.perks) rows.push([videos(o.n), o.n + ' \u00d7 ' + rs(PRICE) + ' = ' + rs(o.total)]);
+    else {
+      rows.push([(o.rest ? 'First ' : '') + videos(o.first), o.unit ? o.first + ' \u00d7 ' + rs(o.unit) + ' = ' + rs(o.first * o.unit) + ', with your perks' : 'Free, with your perks']);
+      if (o.rest) rows.push(['Other ' + videos(o.rest), o.rest + ' \u00d7 ' + rs(PRICE) + ' = ' + rs(o.rest * PRICE)]);
+    }
+    rows.push(['Total', rs(o.total)]);
+    if (o.total) rows.push(['Half to confirm', rs(o.total / 2)]);
     return rows;
   }
   function message() {
@@ -261,16 +320,24 @@ button:focus,a:focus{outline:2px solid #fff;outline-offset:2px}
   }
 
   function draw() {
-    var u = unit(), n = count(), free = !u, min = free ? 1 : MIN_PAID, max = free ? MAX_FREE : MAX_PAID;
+    var o = order(), need = short(o), nm = $('freeNote');
     $('base').textContent = rs(PRICE); $('low').textContent = rs(low());
-    each(TYPES, function (t, i) { mark('t' + i, S.types[t.name]); });
+    each(document.querySelectorAll('.cap'), function (e) { e.textContent = PERK_VIDEOS; });
+    each(document.querySelectorAll('.min'), function (e) { e.textContent = MIN_PAID; });
+    each(document.querySelectorAll('.full'), function (e) { e.textContent = rs(PRICE); });
+    each(TYPES, function (t) {
+      var n = S.types[t.id] || 0, q = $('q-' + t.id), b = q.getElementsByTagName('button');
+      mark('t-' + t.id, n); q.hidden = !n;
+      q.getElementsByTagName('output')[0].textContent = n; b[1].disabled = n >= MAX_EACH;
+    });
     each(PERKS, function (p) { mark('p-' + p.id, S.perks[p.id]); });
-    $('qty').textContent = n; $('less').disabled = n <= min; $('more').disabled = n >= max;
-    $('qhelp').textContent = free ? 'Your perks make the videos free, for up to ' + MAX_FREE + ' videos.' : 'The minimum is ' + MIN_PAID + ' videos.';
-    $('freeNote').hidden = !free;
-    $('freeNote').textContent = 'Your videos are free. This covers up to ' + MAX_FREE + ' videos, so your order is now ' + videos(n) + '.';
-    $('price').firstChild.textContent = step < 3 ? rs(u) + (free ? '' : ' per video') : (free ? 'Free' : rs(u * n) + ' total');
-    $('price').lastChild.textContent = step < 3 ? 'Shoot day is free' : videos(n) + (free ? '' : ' at ' + rs(u) + ' each');
+    nm.hidden = !need && !o.perks;
+    nm.textContent = need ? 'The minimum is ' + videos(MIN_PAID) + '. Go back and add ' + need + ' more, or tick perks that make them free.'
+      : (o.rest ? 'Your first ' + videos(o.first) : 'Your ' + videos(o.first)) + (o.unit ? ' cost ' + rs(o.unit) + ' each.' : (o.first === 1 ? ' is free.' : ' are free.')) +
+        (o.rest ? ' The other ' + o.rest + (o.rest === 1 ? ' is ' : ' are ') + rs(PRICE) + (o.rest === 1 ? '.' : ' each.') : '');
+    $('price').firstChild.textContent = !o.n ? rs(PRICE) + ' per video' : o.total ? rs(o.total) + ' total' : 'Free';
+    $('price').lastChild.textContent = !o.n ? 'Shoot day is free' : !o.perks ? o.n + ' \u00d7 ' + rs(PRICE)
+      : (o.unit ? o.first + ' \u00d7 ' + rs(o.unit) : o.first + ' free') + (o.rest ? ' + ' + o.rest + ' \u00d7 ' + rs(PRICE) : '');
 
     var dl = $('sum'); dl.innerHTML = '';
     each(summary(), function (r) {
@@ -279,8 +346,8 @@ button:focus,a:focus{outline:2px solid #fff;outline-offset:2px}
       w.appendChild(a); w.appendChild(b); dl.appendChild(w);
     });
     var rules = ['We check your page and perks, then confirm your booking on WhatsApp.'];
-    if (!free) rules.push('Half is paid to confirm your day, and half when your videos are ready. We send the payment details on WhatsApp.');
-    if (chosen(PERKS, S.perks, 'id').length) rules.push('If a perk you ticked isn\u2019t done, its saving is added back to your price.');
+    if (o.total) rules.push('Half is paid to confirm your day, and half when your videos are ready. We send the payment details on WhatsApp.');
+    if (o.perks) rules.push('If a perk you ticked isn\u2019t done, its saving is added back to your price.');
     $('rules').innerHTML = '';
     each(rules, function (t) { var li = document.createElement('li'); li.textContent = t; $('rules').appendChild(li); });
 
@@ -298,15 +365,16 @@ button:focus,a:focus{outline:2px solid #fff;outline-offset:2px}
       if (!S.area) return ['Please add your area.', 'area'];
       if (!S.sell) return ['Please tell us what you sell.', 'sell'];
     }
-    if (s === 2 && !chosen(TYPES, S.types, 'name').length) return ['Please tick at least one video type.', 't0'];
-    if (s === 5 && !S.day) return ['Please pick a day first.', 'd0'];
+    if (s === 2 && !count()) return ['Please tick at least one video type.', 't-' + TYPES[0].id];
+    if (s === 3 && short(order())) return ['Please add ' + short(order()) + ' more, or tick perks that make them free.', 'back'];
+    if (s === 4 && !S.day) return ['Please pick a day first.', 'd0'];
     return null;
   }
   function complain(p) { $('err').textContent = p[0]; $('err').hidden = false; $(p[1]).focus(); }
 
   function show(n, focus) {
     for (var i = 1; i < n; i++) if (problem(i)) { n = i; break; }   // never skip an unfinished step
-    step = n;
+    step = n; pauseAll();
     for (i = 1; i <= LAST; i++) $('s' + i).hidden = i !== n;
     $('prog').firstChild.style.width = (n / LAST * 100) + '%';
     $('back').hidden = n === 1; $('send').hidden = n !== LAST; $('next').hidden = n === LAST; $('err').hidden = true;
@@ -321,13 +389,6 @@ button:focus,a:focus{outline:2px solid #fff;outline-offset:2px}
     $(f).value = S[f];
     $(f).oninput = function () { S[f] = this.value.replace(/\s+/g, ' ').replace(/^ | $/g, ''); draw(); };
   });
-  function change(by) {
-    if (unit()) S.paid = Math.min(MAX_PAID, Math.max(MIN_PAID, S.paid + by));
-    else S.free = Math.min(MAX_FREE, Math.max(1, S.free + by));
-    draw();
-  }
-  $('less').onclick = function () { change(-1); };
-  $('more').onclick = function () { change(1); };
   function next() {
     var p = problem(step);
     if (p) return complain(p);
